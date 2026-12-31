@@ -18,7 +18,7 @@ def predict_mail(input_text):
 @app.route('/', methods=['GET', 'POST'])
 def analyze_mail():
     if request.method == 'POST':
-        mail = request.form.get('mail')
+        mail = request.form.get('subject') # mail
         predicted_mail = predict_mail(input_text=mail)
         return render_template('index.html', classify=predicted_mail)
 
